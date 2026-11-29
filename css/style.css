@@ -1,722 +1,323 @@
 /* ============================================================
    NativeGo — one shared stylesheet for the whole site.
-   Design system copied from the live Flask system
-   (nativego-flask-v2/static/style.css):
-   Colours: forest #14532d · forest-dk #0f3d22 · forest-2 #1d6b3f
-   · gold #c99512 · gold-lt #ffd166 · terra #e07a3f
-   · terra-dk #c96830 · cream #faf8f2 · ink #1a2e22
-   · muted #7c8478 · sage #e8f0e6 · card #ffffff · line #e7e0cd.
-   Fonts: system stack. No serif headings.
-   The rules are grouped into labelled sections, in the order the
-   page uses them, so you can find any rule fast.
+   Written to match the Ereteti Dairy Sacco site
+   (agreygorwa-sketch/ereteti-sacco, style.css):
+   cream page #F8F5E9, dark green header #2D6A4F,
+   darker green nav #1B4332, Georgia serif, one narrow
+   centred column (max-width 800px), plain sections,
+   simple bordered tables, plain forms. No shadows,
+   no rounded corners, no cards, no pill buttons.
+   The rules are grouped in the order the page uses them.
    ============================================================ */
 
 /* --- 1. Base --- */
-/* This rule makes padding and borders count INSIDE an element's width.
-   Without it, a box set to 100% wide plus padding would overflow and
-   push the page sideways on a phone. */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-:root {
-  --forest: #14532d;
-  --forest-dk: #0f3d22;
-  --forest-2: #1d6b3f;
-  --forest-3: #2a7a45;
-  --gold: #c99512;
-  --gold-lt: #ffd166;
-  --terra: #e07a3f;
-  --terra-dk: #c96830;
-  --cream: #faf8f2;
-  --ink: #1a2e22;
-  --muted: #7c8478;
-  --sage: #e8f0e6;
-  --card: #ffffff;
-  --line: #e7e0cd;
-  --ok: #1d7a3a;
-  --ok-bg: #e6f4ea;
-  --err: #b3261e;
-  --err-bg: #fdecea;
-  --shadow: 0 2px 10px rgba(20, 83, 45, 0.08);
-  --shadow-lg: 0 10px 30px rgba(20, 83, 45, 0.14);
-  --radius: 16px;
-  --ease: cubic-bezier(0.22, 0.8, 0.32, 1);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* The whole page is a CSS Grid. The body is the grid container and its
-   children (topbar header, main, aside, footer) are placed into NAMED
-   areas. grid-template-columns gives the main column all free space but
-   never less than 0 (minmax(0, 1fr)), and fixes the aside at 18rem. The
-   minmax(0, ...) part matters: a plain 1fr lets a wide table force the
-   column wider than the screen, which is what makes a page scroll
-   sideways. */
 body {
-  margin: 0;
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
-  grid-template-areas:
-    "header header"
-    "main aside"
-    "footer footer";
+    background: #F8F5E9;
+    color: #1E2A24;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    line-height: 1.5;
 }
 
 a {
-  color: var(--forest-2);
+    color: #1B4332;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  margin-top: 0;
+    line-height: 1.25;
 }
 
-/* The sideways-scroll trap: no image or form control may ever grow wider
-   than its container, whatever the user types or whatever the screen size. */
 img,
 input,
 select,
 textarea {
-  max-width: 100%;
+    max-width: 100%;
 }
 
-/* The hidden attribute must always hide, even when another rule sets
-   a display value (the guide filter relies on this). */
-[hidden] {
-  display: none !important;
+img {
+    height: auto;
 }
 
 /* Code words (table and column names) sit on a pale chip so they
    stand out from the sentence around them. */
 code {
-  background: #f3ecd9;
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
+    background: #f3ecd9;
+    padding: 0.1rem 0.3rem;
 }
 
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 20px;
+/* The hidden attribute must always hide, even when another rule sets
+   a display value (the guide filter relies on this). */
+[hidden] {
+    display: none !important;
 }
 
-.muted {
-  color: var(--muted);
-  font-size: 0.9em;
+.muted,
+.form-note {
+    color: #444444;
+    font-size: 0.9em;
 }
 
-/* --- 2. Topbar (sticky header + nav) --- */
-/* One sticky bar at the top of every page: cream with a blur, the
-   logo on the left, the nav links in the middle, Log in / Sign up
-   as pill buttons on the right. Copied from the Flask topbar. */
+/* --- 2. Topbar (site name) --- */
+/* The green header at the top of every page, like Ereteti's header:
+   dark green background, white text, the site name large and plain. */
 .topbar {
-  grid-area: header;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(250, 248, 242, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: box-shadow 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s;
+    background: #2D6A4F;
+    color: #FFFFFF;
+    padding: 1rem 2rem;
 }
 
-.topbar.scrolled {
-  background: rgba(250, 248, 242, 0.96);
-  border-color: var(--line);
-  box-shadow: 0 4px 18px rgba(20, 83, 45, 0.1);
+/* The wrapper inside the header carries no width of its own, so the
+   header spans the full width of the page like Ereteti's. */
+.topbar .wrap,
+.topbar .bar {
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
-.bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 20px;
-  gap: 12px;
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
-.logo {
-  color: var(--forest);
-  font-weight: 800;
-  font-size: 1.35em;
-  text-decoration: none;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+/* The site name, styled like Ereteti's header heading. */
+.topbar .logo {
+    color: #FFFFFF;
+    font-size: 1.75rem;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 /* --- 3. Navigation --- */
-/* The nav lives inside the topbar. On a wide screen its links sit in
-   one row as rounded pills; hovering a link gives it a sage
-   background. The Log in / Sign up links are pill buttons instead. */
-.topbar nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+/* The darker green strip under the header, like Ereteti's nav. It
+   sticks to the top while scrolling, and the links wrap onto a
+   second line on a narrow screen instead of hiding behind a menu. */
+.nav-links {
+    position: sticky;
+    top: 0;
+    background: #1B4332;
+    margin: 1rem -2rem -1rem;
+    padding: 0.5rem 2rem;
 }
 
-.topbar nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-}
-
-.topbar nav a.nl {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.94em;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 999px;
-  transition: background 0.2s, color 0.2s;
-  white-space: nowrap;
-}
-
-.topbar nav a.nl:hover {
-  background: var(--sage);
-  color: var(--forest);
-}
-
-/* The link to the page you are on: forest green on sage, so you
-   always know where you are. JavaScript adds this class. */
-.topbar nav a.nl.active {
-  background: var(--sage);
-  color: var(--forest);
-  font-weight: 700;
-}
-
-/* The Menu button. Hidden on a wide screen, where the full menu fits.
-   On a phone (see the media query at the bottom) it appears and opens
-   the menu. It is a <button>, so it works with a keyboard too. */
+/* The Menu button is not needed: the links always show and wrap. */
 .nav-toggle {
-  display: none;
-  margin: 0;
-  cursor: pointer;
-  font-size: 1.5em;
-  color: var(--forest);
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #fff;
-  line-height: 1;
+    display: none;
 }
 
-/* --- 4. Layout: main and aside --- */
+.nav-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.nav-links a.nl {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.nav-links a.nl:hover,
+.nav-links a.nl.active {
+    text-decoration: underline;
+}
+
+/* Log in / Sign up sit in the nav as plain bordered links,
+   not pill buttons. */
+.nav-links a.btn {
+    color: #FFFFFF;
+    text-decoration: none;
+    border: 1px solid #FFFFFF;
+    padding: 0.25rem 0.8rem;
+}
+
+.nav-links a.btn:hover {
+    text-decoration: underline;
+}
+
+/* --- 4. Main content --- */
+/* One narrow centred column, like Ereteti's main. */
 main {
-  grid-area: main;
-  padding: 1.5rem;
-  min-width: 0;
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
 }
 
-/* The side column: useful info on every page, never left empty. */
+/* The help box on the home page reads as a normal section. */
 aside {
-  grid-area: aside;
-  background-color: var(--card);
-  border-left: 1px solid var(--line);
-  border-top: 4px solid var(--terra);
-  border-radius: 0 0 0 var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow);
-  margin: 1.5rem 1.5rem 1.5rem 0;
-  align-self: start;
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    border-top: 1px solid #CCCCCC;
 }
 
-aside h2 {
-  color: var(--forest);
-}
-
-/* A page heading block (used on the guide pages, whose h1 is the page
-   title): centred, like the Flask page-head. */
-.page-head {
-  padding: 2rem 0 0.5rem;
-  text-align: center;
-}
-
-.page-head h1 {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  margin-bottom: 8px;
-  color: var(--forest);
-}
-
-.page-head p {
-  color: var(--muted);
-  max-width: 38em;
-  margin: 0 auto;
-}
-
-/* --- 5. Headings and text --- */
-h2,
-h3 {
-  color: var(--forest);
-}
-
-/* --- 6. Cards --- */
-/* A row of cards. Flexbox puts the cards side by side, and flex-wrap lets
-   them drop onto a new row when the screen gets narrow instead of
-   squeezing or overflowing. */
+/* --- 5. Guide cards --- */
+/* Ereteti has no cards, so a guide is a plain bordered box
+   stacked under the last one, not a shadowed card in a grid. */
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+    display: block;
 }
 
-/* One card: it can grow and shrink, but never gets narrower than 16rem,
-   so cards wrap into a new row rather than becoming unreadably thin.
-   White, 16px radius, soft green-tinted shadow — the Flask card. */
 .card {
-  flex: 1 1 16rem;
-  background-color: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+    border: 1px solid #CCCCCC;
+    padding: 1rem;
+    margin-bottom: 1rem;
 }
 
 .card h3 {
-  margin: 10px 0 4px;
+    margin-top: 0.5rem;
 }
 
-/* A photo in a card. Real photos live in the images/ folder, and
-   object-fit: cover crops each one to the same height so the card
-   row stays even. */
 .photo {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  border-radius: 8px;
+    max-width: 100%;
+    height: auto;
 }
 
-/* --- 7. Buttons --- */
-/* A call-to-action button: a link styled to look like a button.
-   Pill-shaped, terracotta, with a soft shadow and a lift on hover —
-   the Flask button. */
-.button {
-  display: inline-block;
-  background-color: var(--terra);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 650;
-  padding: 11px 26px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(224, 122, 63, 0.35);
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
-}
-
-.button:hover {
-  background-color: var(--terra-dk);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(224, 122, 63, 0.4);
-  color: #fff;
-}
-
-/* The submit button uses the same terracotta pill. */
-button {
-  background-color: var(--terra);
-  color: #fff;
-  font-weight: 650;
-  border: none;
-  border-radius: 999px;
-  padding: 11px 26px;
-  margin-top: 1rem;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(224, 122, 63, 0.35);
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
-  font-size: 1em;
-}
-
-button:hover {
-  background-color: var(--terra-dk);
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-/* The Menu button is the exception: it is a small white square, not
-   a terracotta pill (see section 3). */
-button.nav-toggle {
-  background: #fff;
-  color: var(--forest);
-  box-shadow: none;
-  padding: 6px 10px;
-  margin-top: 0;
-}
-
-button.nav-toggle:hover {
-  background: var(--sage);
-  transform: none;
-}
-
-/* Small pill buttons, used for Log in / Sign up in the topbar. */
+/* --- 6. Links that act as buttons --- */
+/* Plain green buttons, like Ereteti's form buttons. */
+.button,
 .btn {
-  background: var(--terra);
-  color: #fff;
-  border: none;
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 0.86em;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-weight: 650;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
-  box-shadow: 0 4px 14px rgba(224, 122, 63, 0.35);
-  white-space: nowrap;
+    display: inline-block;
+    background: #2D6A4F;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
 }
 
+.button:hover,
 .btn:hover {
-  background: var(--terra-dk);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(224, 122, 63, 0.4);
-  color: #fff;
-}
-
-.btn.ghost {
-  background: transparent;
-  color: var(--forest);
-  border: 1.5px solid var(--line);
-  box-shadow: none;
-}
-
-.btn.ghost:hover {
-  background: var(--sage);
-  border-color: var(--forest);
-  color: var(--forest);
-  box-shadow: none;
+    background: #1B4332;
 }
 
 .btn.sm {
-  padding: 7px 16px;
-  font-size: 0.86em;
+    padding: 0.25rem 0.8rem;
+    margin-top: 0;
+}
+
+.btn.ghost {
+    background: #FFFFFF;
+    color: #1B4332;
+    border: 1px solid #1B4332;
+}
+
+/* --- 7. Forms --- */
+form label {
+    display: block;
+    margin-top: 0.75rem;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    margin-top: 0.25rem;
+    padding: 0.4rem;
+    max-width: 100%;
+}
+
+form button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.message,
+.field-error {
+    color: #B3261E;
+    min-height: 1.5em;
+    margin: 0.25rem 0 0.75rem;
+}
+
+input.invalid {
+    border: 2px solid #B3261E;
 }
 
 /* --- 8. Tables --- */
-/* Every table lives inside this wrapper. If a table is wider than its
-   column, only the wrapper scrolls sideways — the page itself never does. */
-.table-scroll {
-  overflow-x: auto;
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin: 14px 0;
-}
-
 table {
-  border-collapse: collapse;
-  width: 100%;
-  background-color: var(--card);
-  font-size: 0.92em;
+    border-collapse: collapse;
+    width: 100%;
 }
 
 th,
 td {
-  border-bottom: 1px solid #f0ebdd;
-  padding: 11px 14px;
-  text-align: left;
+    border: 1px solid #999999;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
 }
 
-tbody tr:last-child td {
-  border-bottom: none;
+.table-scroll {
+    overflow-x: auto;
 }
 
-tbody tr {
-  transition: background 0.15s;
-}
-
-tbody tr:hover {
-  background: #f6f3e9;
-}
-
-thead th {
-  background-color: var(--forest);
-  color: #fff;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-tfoot td {
-  font-weight: bold;
-  background-color: var(--sage);
-}
-
-/* Guide tables: the plain guide pages use tables whose first row is the
-   header, so every header cell is forest green, and the cells line up
-   at the top. */
-.guide-table {
-  margin: 1rem 0;
-}
-
-.guide-table th {
-  background-color: var(--forest);
-  color: #fff;
-}
-
-.guide-table th,
-.guide-table td {
-  vertical-align: top;
-}
-
-/* --- 9. Forms --- */
-/* Form labels sit on their own line above each control. */
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.94em;
-  margin-top: 1rem;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 11px 14px;
-  margin-top: 5px;
-  border: 1px solid #cfc8b2;
-  border-radius: 10px;
-  font-size: 1em;
-  font-family: inherit;
-  background: #fff;
-  color: var(--ink);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 149, 18, 0.18);
-}
-
-/* A checkbox or radio button inside its label stays small and sits
-   beside the words, not stretched across the whole line. */
-input[type="checkbox"],
-input[type="radio"] {
-  width: auto;
-}
-
-/* A group of related fields, with a caption. Used for the provider
-   fields on the sign-up form. */
-fieldset {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  margin-top: 1rem;
-  padding: 1rem;
-}
-
-legend {
-  font-weight: bold;
-  color: var(--forest);
-}
-
-/* A short note under a form, in smaller text. */
-.form-note {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-/* The message JavaScript puts under a field that failed validation.
-   Red and bold, so it is easy to spot. */
-.field-error {
-  color: var(--err);
-  font-weight: bold;
-  margin: 0.25rem 0 0;
-}
-
-/* A field that failed validation gets a red border, so you can see
-   at a glance which box to fix. */
-input[aria-invalid="true"],
-select[aria-invalid="true"],
-textarea[aria-invalid="true"] {
-  border-color: var(--err);
-}
-
-/* --- 10. Footer --- */
-/* Multi-column footer, copied from the Flask site-footer: dark forest
-   green, brand column first, then Explore, Company and Legal. */
+/* --- 9. Footer --- */
+/* Centred text with a top border, like Ereteti's footer. */
 .site-footer {
-  grid-area: footer;
-  background: var(--forest-dk);
-  color: #b9b3a3;
-  margin-top: 80px;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid #CCCCCC;
+    color: #444444;
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 32px;
-  padding: 56px 20px 36px;
-  max-width: 1080px;
-  margin: 0 auto;
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-col {
+    margin-bottom: 0.5rem;
 }
 
 .footer-col h4 {
-  color: #fff;
-  font-size: 0.95em;
-  margin: 0 0 14px;
-  letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
 }
 
 .footer-col a {
-  display: block;
-  color: #b9b3a3;
-  text-decoration: none;
-  font-size: 0.9em;
-  padding: 5px 0;
-  transition: color 0.2s, transform 0.2s;
+    color: #1B4332;
 }
 
 .footer-col a:hover {
-  color: var(--gold-lt);
-  transform: translateX(3px);
+    text-decoration: underline;
 }
 
 .footer-brand .logo {
-  color: var(--gold-lt);
-  font-size: 1.4em;
+    color: #1E2A24;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .footer-brand p {
-  font-size: 0.9em;
-  margin: 12px 0;
-  max-width: 22em;
-  color: #b9b3a3;
+    margin: 0.25rem 0;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 18px 20px;
-  text-align: center;
-  font-size: 0.83em;
-  color: #8f8a76;
-  max-width: 1080px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+    margin-top: 0.5rem;
 }
 
-.footer-bottom a {
-  color: #8f8a76;
-  text-decoration: none;
-  margin-left: 14px;
-}
+/* --- 10. Narrow screens --- */
+@media (max-width: 700px) {
+    main,
+    aside {
+        padding: 1rem;
+    }
 
-.footer-bottom a:hover {
-  color: var(--gold-lt);
-}
+    .topbar {
+        padding: 1rem;
+    }
 
-/* --- 11. Responsive: phones (760px and below) --- */
-/* THE MEDIA QUERY — this must stay LAST in the file. A media query only
-   applies when its condition is true, so putting it last means its rules
-   win over the rules above on small screens. At 760px wide or less, the
-   grid becomes ONE column: topbar, main, aside and footer stack top to
-   bottom, and the nav links become a dropdown under the topbar. That is
-   what stops the page scrolling sideways on a phone. */
-@media (max-width: 760px) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "header"
-      "main"
-      "aside"
-      "footer";
-  }
+    .nav-links {
+        margin: 1rem -1rem -1rem;
+        padding: 0.5rem 1rem;
+    }
 
-  /* The Menu button appears on a phone. */
-  .nav-toggle {
-    display: inline-block;
-  }
-
-  /* The nav drops down under the topbar, full width, cream with a blur. */
-  .topbar nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: rgba(250, 248, 242, 0.98);
-    backdrop-filter: blur(14px);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 20px 18px;
-    gap: 2px;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 14px 26px rgba(20, 83, 45, 0.12);
-  }
-
-  .topbar nav ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-  }
-
-  .topbar nav a.nl {
-    padding: 11px 8px;
-    display: block;
-  }
-
-  .topbar nav .btn {
-    text-align: center;
-    margin-top: 6px;
-  }
-
-  /* With JavaScript running, the menu starts hidden on a phone and the
-     Menu button opens it. Without JavaScript the nav stays visible,
-     so the menu still works. */
-  html.js .topbar nav {
-    display: none;
-  }
-
-  html.js .topbar nav.open {
-    display: flex;
-  }
-
-  aside {
-    border-left: none;
-    border-top: 4px solid var(--terra);
-    margin: 0 1.5rem 1.5rem;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------------- reduced motion ---------------- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *:before,
-  *:after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
+    .nav-links ul {
+        gap: 0.5rem;
+    }
 }
