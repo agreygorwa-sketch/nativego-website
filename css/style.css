@@ -127,12 +127,19 @@ code {
 }
 
 /* Log in / Sign up sit in the nav as plain bordered links,
-   not pill buttons. */
+   not pill buttons. The background is set here on purpose:
+   without it, the ghost button's white background would
+   make the white text invisible. */
 .nav-links a.btn {
     color: #FFFFFF;
     text-decoration: none;
+    background: #2D6A4F;
     border: 1px solid #FFFFFF;
     padding: 0.25rem 0.8rem;
+}
+
+.nav-links a.btn.ghost {
+    background: transparent;
 }
 
 .nav-links a.btn:hover {
@@ -177,6 +184,13 @@ aside {
 .photo {
     max-width: 100%;
     height: auto;
+}
+
+/* Guide photos keep their natural shape (no cropping), but are
+   shown at a modest width so one card does not fill the screen. */
+.card .photo {
+    max-width: 320px;
+    display: block;
 }
 
 /* --- 6. Links that act as buttons --- */
@@ -299,6 +313,12 @@ td {
 
 .footer-bottom {
     margin-top: 0.5rem;
+}
+
+/* The Privacy and Terms links sit next to each other in the
+   HTML with no space between them, so the gap comes from here. */
+.footer-bottom a {
+    margin-left: 0.5rem;
 }
 
 /* --- 10. Narrow screens --- */
