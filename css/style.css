@@ -1,6 +1,6 @@
 /* NativeGo — one shared stylesheet for the whole site. */
 
-/* --- 1. Base --- */
+/* Base. */
 * {
     box-sizing: border-box;
 }
@@ -17,17 +17,11 @@ a {
     color: #1B4332;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
     line-height: 1.25;
 }
 
-img,
-input,
-select,
-textarea {
+img, input, select, textarea {
     max-width: 100%;
 }
 
@@ -46,39 +40,28 @@ code {
     display: none !important;
 }
 
-.muted,
-.form-note {
+.muted, .form-note {
     color: #444444;
     font-size: 0.9em;
 }
 
-/* --- 2. Topbar --- */
-/* Green header. */
-.topbar {
+/* Header. */
+header {
     background: #2D6A4F;
     color: #FFFFFF;
     padding: 1rem 2rem;
 }
 
-/* Full-width header. */
-.topbar .wrap,
-.topbar .bar {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-}
-
 /* Site name. */
-.topbar .logo {
+header .logo {
     color: #FFFFFF;
     font-size: 1.75rem;
     font-weight: bold;
     text-decoration: none;
 }
 
-/* --- 3. Navigation --- */
-/* Dark green nav strip. */
-.nav-links {
+/* Navigation. */
+nav {
     position: sticky;
     top: 0;
     background: #1B4332;
@@ -86,12 +69,7 @@ code {
     padding: 0.5rem 2rem;
 }
 
-/* No menu button. */
-.nav-toggle {
-    display: none;
-}
-
-.nav-links ul {
+nav ul {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -100,36 +78,17 @@ code {
     gap: 1rem;
 }
 
-.nav-links a.nl {
+nav a {
     color: #FFFFFF;
     text-decoration: none;
 }
 
-.nav-links a.nl:hover,
-.nav-links a.nl.active {
+nav a:hover, nav a.active {
     text-decoration: underline;
 }
 
-/* Log in / Sign up links. */
-.nav-links a.btn {
-    color: #FFFFFF;
-    text-decoration: none;
-    background: #2D6A4F;
-    border: 1px solid #FFFFFF;
-    padding: 0.25rem 0.8rem;
-}
-
-.nav-links a.btn.ghost {
-    background: transparent;
-}
-
-.nav-links a.btn:hover {
-    text-decoration: underline;
-}
-
-/* --- 4. Main content --- */
-/* Narrow centred column. */
-main {
+/* Main content. */
+main, aside {
     display: block;
     max-width: 800px;
     margin: 0 auto;
@@ -138,19 +97,10 @@ main {
 
 /* Help box. */
 aside {
-    display: block;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 1rem 2rem;
     border-top: 1px solid #CCCCCC;
 }
 
-/* --- 5. Guide cards --- */
-/* Plain bordered boxes. */
-.cards {
-    display: block;
-}
-
+/* Guide boxes. */
 .card {
     border: 1px solid #CCCCCC;
     padding: 1rem;
@@ -161,21 +111,13 @@ aside {
     margin-top: 0.5rem;
 }
 
-.photo {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Guide photos. */
-.card .photo {
+.card img {
     max-width: 320px;
     display: block;
 }
 
-/* --- 6. Buttons --- */
-/* Plain green buttons. */
-.button,
-.btn {
+/* Buttons. */
+.button {
     display: inline-block;
     background: #2D6A4F;
     color: #FFFFFF;
@@ -184,31 +126,17 @@ aside {
     margin-top: 1rem;
 }
 
-.button:hover,
-.btn:hover {
+.button:hover {
     background: #1B4332;
 }
 
-.btn.sm {
-    padding: 0.25rem 0.8rem;
-    margin-top: 0;
-}
-
-.btn.ghost {
-    background: #FFFFFF;
-    color: #1B4332;
-    border: 1px solid #1B4332;
-}
-
-/* --- 7. Forms --- */
+/* Forms. */
 form label {
     display: block;
     margin-top: 0.75rem;
 }
 
-form input,
-form select,
-form textarea {
+form input, form select, form textarea {
     display: block;
     margin-top: 0.25rem;
     padding: 0.4rem;
@@ -220,25 +148,19 @@ form button {
     padding: 0.5rem 1rem;
 }
 
-.message,
-.field-error {
+.message, .field-error {
     color: #B3261E;
     min-height: 1.5em;
     margin: 0.25rem 0 0.75rem;
 }
 
-input.invalid {
-    border: 2px solid #B3261E;
-}
-
-/* --- 8. Tables --- */
+/* Tables. */
 table {
     border-collapse: collapse;
     width: 100%;
 }
 
-th,
-td {
+th, td {
     border: 1px solid #999999;
     padding: 0.4rem 0.6rem;
     text-align: left;
@@ -248,74 +170,35 @@ td {
     overflow-x: auto;
 }
 
-/* --- 9. Footer --- */
-/* Centred footer. */
-.site-footer {
+/* Footer. */
+footer {
     text-align: center;
     padding: 1rem;
     border-top: 1px solid #CCCCCC;
     color: #444444;
 }
 
-.footer-grid {
-    display: block;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.footer-col {
-    margin-bottom: 0.5rem;
-}
-
-.footer-col h4 {
-    margin-bottom: 0.25rem;
-}
-
-.footer-col a {
-    color: #1B4332;
-}
-
-.footer-col a:hover {
-    text-decoration: underline;
-}
-
-.footer-brand .logo {
-    color: #1E2A24;
-    font-size: 1.25rem;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.footer-brand p {
-    margin: 0.25rem 0;
-}
-
-.footer-bottom {
-    margin-top: 0.5rem;
-}
-
 /* Footer links. */
-.footer-bottom a {
+footer a + a {
     margin-left: 0.5rem;
 }
 
-/* --- 10. Narrow screens --- */
+/* Narrow screens. */
 @media (max-width: 700px) {
-    main,
-    aside {
+    main, aside {
         padding: 1rem;
     }
 
-    .topbar {
+    header {
         padding: 1rem;
     }
 
-    .nav-links {
+    nav {
         margin: 1rem -1rem -1rem;
         padding: 0.5rem 1rem;
     }
 
-    .nav-links ul {
+    nav ul {
         gap: 0.5rem;
     }
 }
