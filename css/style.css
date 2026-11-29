@@ -1,14 +1,4 @@
-/* ============================================================
-   NativeGo — one shared stylesheet for the whole site.
-   Written to match the Ereteti Dairy Sacco site
-   (agreygorwa-sketch/ereteti-sacco, style.css):
-   cream page #F8F5E9, dark green header #2D6A4F,
-   darker green nav #1B4332, Georgia serif, one narrow
-   centred column (max-width 800px), plain sections,
-   simple bordered tables, plain forms. No shadows,
-   no rounded corners, no cards, no pill buttons.
-   The rules are grouped in the order the page uses them.
-   ============================================================ */
+/* NativeGo — one shared stylesheet for the whole site. */
 
 /* --- 1. Base --- */
 * {
@@ -45,15 +35,13 @@ img {
     height: auto;
 }
 
-/* Code words (table and column names) sit on a pale chip so they
-   stand out from the sentence around them. */
+/* Code words. */
 code {
     background: #f3ecd9;
     padding: 0.1rem 0.3rem;
 }
 
-/* The hidden attribute must always hide, even when another rule sets
-   a display value (the guide filter relies on this). */
+/* Hidden elements. */
 [hidden] {
     display: none !important;
 }
@@ -64,17 +52,15 @@ code {
     font-size: 0.9em;
 }
 
-/* --- 2. Topbar (site name) --- */
-/* The green header at the top of every page, like Ereteti's header:
-   dark green background, white text, the site name large and plain. */
+/* --- 2. Topbar --- */
+/* Green header. */
 .topbar {
     background: #2D6A4F;
     color: #FFFFFF;
     padding: 1rem 2rem;
 }
 
-/* The wrapper inside the header carries no width of its own, so the
-   header spans the full width of the page like Ereteti's. */
+/* Full-width header. */
 .topbar .wrap,
 .topbar .bar {
     max-width: none;
@@ -82,7 +68,7 @@ code {
     padding: 0;
 }
 
-/* The site name, styled like Ereteti's header heading. */
+/* Site name. */
 .topbar .logo {
     color: #FFFFFF;
     font-size: 1.75rem;
@@ -91,9 +77,7 @@ code {
 }
 
 /* --- 3. Navigation --- */
-/* The darker green strip under the header, like Ereteti's nav. It
-   sticks to the top while scrolling, and the links wrap onto a
-   second line on a narrow screen instead of hiding behind a menu. */
+/* Dark green nav strip. */
 .nav-links {
     position: sticky;
     top: 0;
@@ -102,7 +86,7 @@ code {
     padding: 0.5rem 2rem;
 }
 
-/* The Menu button is not needed: the links always show and wrap. */
+/* No menu button. */
 .nav-toggle {
     display: none;
 }
@@ -126,10 +110,7 @@ code {
     text-decoration: underline;
 }
 
-/* Log in / Sign up sit in the nav as plain bordered links,
-   not pill buttons. The background is set here on purpose:
-   without it, the ghost button's white background would
-   make the white text invisible. */
+/* Log in / Sign up links. */
 .nav-links a.btn {
     color: #FFFFFF;
     text-decoration: none;
@@ -147,7 +128,7 @@ code {
 }
 
 /* --- 4. Main content --- */
-/* One narrow centred column, like Ereteti's main. */
+/* Narrow centred column. */
 main {
     display: block;
     max-width: 800px;
@@ -155,7 +136,7 @@ main {
     padding: 1rem 2rem;
 }
 
-/* The help box on the home page reads as a normal section. */
+/* Help box. */
 aside {
     display: block;
     max-width: 800px;
@@ -165,8 +146,7 @@ aside {
 }
 
 /* --- 5. Guide cards --- */
-/* Ereteti has no cards, so a guide is a plain bordered box
-   stacked under the last one, not a shadowed card in a grid. */
+/* Plain bordered boxes. */
 .cards {
     display: block;
 }
@@ -186,15 +166,14 @@ aside {
     height: auto;
 }
 
-/* Guide photos keep their natural shape (no cropping), but are
-   shown at a modest width so one card does not fill the screen. */
+/* Guide photos. */
 .card .photo {
     max-width: 320px;
     display: block;
 }
 
-/* --- 6. Links that act as buttons --- */
-/* Plain green buttons, like Ereteti's form buttons. */
+/* --- 6. Buttons --- */
+/* Plain green buttons. */
 .button,
 .btn {
     display: inline-block;
@@ -270,7 +249,7 @@ td {
 }
 
 /* --- 9. Footer --- */
-/* Centred text with a top border, like Ereteti's footer. */
+/* Centred footer. */
 .site-footer {
     text-align: center;
     padding: 1rem;
@@ -315,8 +294,7 @@ td {
     margin-top: 0.5rem;
 }
 
-/* The Privacy and Terms links sit next to each other in the
-   HTML with no space between them, so the gap comes from here. */
+/* Footer links. */
 .footer-bottom a {
     margin-left: 0.5rem;
 }
