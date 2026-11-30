@@ -102,7 +102,7 @@ aside {
 /* Hero */
 .hero {
     background-color: #1B4332;
-    background-image: linear-gradient(rgba(27, 67, 50, 0.55), rgba(27, 67, 50, 0.55)), url('../images/mara.jpg');
+    background-image: linear-gradient(rgba(27, 67, 50, 0.68), rgba(27, 67, 50, 0.68)), url('../images/mara.jpg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -225,7 +225,7 @@ footer a {
     color: #FFFFFF;
 }
 
-footer a + a {
+.footer-bottom a + a {
     margin-left: 0.5rem;
 }
 
