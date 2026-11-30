@@ -1,3 +1,4 @@
+/* Base */
 * {
     box-sizing: border-box;
 }
@@ -40,6 +41,7 @@ code {
     font-size: 0.9em;
 }
 
+/* Header */
 header {
     background: #2D6A4F;
     color: #FFFFFF;
@@ -53,6 +55,12 @@ header .logo {
     text-decoration: none;
 }
 
+.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* Navigation */
 nav {
     position: sticky;
     top: 0;
@@ -79,9 +87,10 @@ nav a:hover, nav a.active {
     text-decoration: underline;
 }
 
+/* Layout */
 main, aside {
     display: block;
-    max-width: 800px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 1rem 2rem;
 }
@@ -90,7 +99,38 @@ aside {
     border-top: 1px solid #CCCCCC;
 }
 
+/* Hero */
+.hero {
+    background-color: #1B4332;
+    background-image: linear-gradient(rgba(27, 67, 50, 0.55), rgba(27, 67, 50, 0.55)), url('../images/mara.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+    padding: 4rem 2rem;
+    margin: -1rem -2rem 1.5rem;
+}
+
+.hero h2 {
+    font-size: 2.25rem;
+    margin: 0 0 0.5rem;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 640px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
 .card {
+    background: #FFFFFF;
     border: 1px solid #CCCCCC;
     padding: 1rem;
     margin-bottom: 1rem;
@@ -101,10 +141,13 @@ aside {
 }
 
 .card img {
-    max-width: 320px;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
     display: block;
 }
 
+/* Buttons */
 .button {
     display: inline-block;
     background: #2D6A4F;
@@ -118,6 +161,19 @@ aside {
     background: #1B4332;
 }
 
+.button.ghost {
+    background: transparent;
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+    margin-left: 0.5rem;
+}
+
+.button.ghost:hover {
+    background: #FFFFFF;
+    color: #1B4332;
+}
+
+/* Forms */
 form label {
     display: block;
     margin-top: 0.75rem;
@@ -141,6 +197,7 @@ form button {
     margin: 0.25rem 0 0.75rem;
 }
 
+/* Tables */
 table {
     border-collapse: collapse;
     width: 100%;
@@ -156,17 +213,60 @@ th, td {
     overflow-x: auto;
 }
 
+/* Footer */
 footer {
-    text-align: center;
-    padding: 1rem;
-    border-top: 1px solid #CCCCCC;
-    color: #444444;
+    background: #1B4332;
+    color: #FFFFFF;
+    padding: 2rem;
+    text-align: left;
+}
+
+footer a {
+    color: #FFFFFF;
 }
 
 footer a + a {
     margin-left: 0.5rem;
 }
 
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.footer-col a {
+    display: block;
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+}
+
+.footer-col h4 {
+    color: #FFFFFF;
+    margin-top: 0;
+}
+
+.footer-brand .logo {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 1080px;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Small screens */
 @media (max-width: 700px) {
     main, aside {
         padding: 1rem;
@@ -183,5 +283,18 @@ footer a + a {
 
     nav ul {
         gap: 0.5rem;
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+        margin: -1rem -1rem 1.5rem;
+    }
+
+    .hero h2 {
+        font-size: 1.75rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 }
